@@ -25,6 +25,35 @@
 
 
             Console.WriteLine("\n\nSECTION B - Campus Access Check:");
+            int age;
+            bool isEnrolled;
+            bool hasStudentId;
+
+            Console.Write("Enter your age: ");
+            age = int.Parse(Console.ReadLine());
+
+            Console.Write("Are you enrolled? (yes/no)");
+            string enrollmentInput = Console.ReadLine();
+
+            if (enrollmentInput == "yes")
+            { 
+            isEnrolled = true;
+            }
+            else if (enrollmentInput == "no")
+            isEnrolled = false;
+
+            Console.Write("Do you have a valid student ID? (yes/no)");
+            string idInput = Console.ReadLine();
+
+            if (idInput == "yes")
+            {
+                hasStudentId = true;
+            }
+            else if (idInput == "no")
+            {
+                hasStudentId = false;
+            }
+
 
 
 
