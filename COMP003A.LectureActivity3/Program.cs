@@ -6,9 +6,9 @@
         {
             Console.WriteLine("SECTION A — Academic Term Identification");
             int currentMonth;
+            currentMonth = DateTime.Now.Month;
 
             Console.Write("Curent Month: ");
-            currentMonth = int.Parse(Console.ReadLine());
 
             if (currentMonth >= 1 && currentMonth <= 5) 
             {
@@ -32,33 +32,35 @@
             Console.Write("Enter your age: ");
             age = int.Parse(Console.ReadLine());
 
-            Console.Write("Are you enrolled? (yes/no)");
+            Console.Write("Are you enrolled? (yes/no): ");
             string enrollmentInput = Console.ReadLine();
+            isEnrolled = (enrollmentInput.ToLower() == "yes");
+            
 
-            if (enrollmentInput == "yes")
-            { 
-            isEnrolled = true;
-            }
-            else if (enrollmentInput == "no")
-            isEnrolled = false;
-
-            Console.Write("Do you have a valid student ID? (yes/no)");
+            Console.Write("Do you have a valid student ID? (yes/no): ");
             string idInput = Console.ReadLine();
+            hasStudentId = (idInput.ToLower() == "yes");
 
-            if (idInput == "yes")
+            if (age >= 18)
             {
-                hasStudentId = true;
+                if (isEnrolled == true || hasStudentId == true)
+                {
+                    Console.WriteLine("Campus Access Granted");
+                }
+                else
+                {
+                    Console.WriteLine("Campus Access Denied");
+                }
             }
-            else if (idInput == "no")
+            else
             {
-                hasStudentId = false;
+                Console.WriteLine("Campus Access Denied");
             }
 
 
 
 
-
-            Console.WriteLine("Section C - Semester Code Lookup");
+                Console.WriteLine("\n\nSection C - Semester Code Lookup");
         }
     }
 }
