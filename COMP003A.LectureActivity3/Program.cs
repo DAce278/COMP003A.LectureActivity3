@@ -10,11 +10,11 @@
 
             Console.Write("Curent Month: ");
 
-            if (currentMonth >= 1 && currentMonth <= 5) 
+            if (currentMonth >= 1 && currentMonth <= 5)
             {
                 Console.WriteLine("Spring Term");
             }
-            else if (currentMonth >= 6 && currentMonth <= 7) 
+            else if (currentMonth >= 6 && currentMonth <= 7)
             {
                 Console.WriteLine("Summer Term");
             }
@@ -35,7 +35,7 @@
             Console.Write("Are you enrolled? (yes/no): ");
             string enrollmentInput = Console.ReadLine();
             isEnrolled = (enrollmentInput.ToLower() == "yes");
-            
+
 
             Console.Write("Do you have a valid student ID? (yes/no): ");
             string idInput = Console.ReadLine();
@@ -60,7 +60,35 @@
 
 
 
-                Console.WriteLine("\n\nSection C - Semester Code Lookup");
+            Console.WriteLine("\n\nSection C - Semester Code Lookup");
+            string semesterCode;
+
+            Console.Write("Enter a semester code (SP, SU, FA): ");
+            semesterCode = Console.ReadLine();
+
+            switch (semesterCode.ToUpper())
+            {
+                case "SP":
+                    Console.WriteLine("Spring");
+                    break;
+
+                case "SU":
+                    Console.WriteLine("Summer");
+                    break;
+
+                case "FA":
+                    Console.WriteLine("Fall");
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid Semester Code");
+                    break;
+            }
         }
+
+
+
+
+      
     }
 }
